@@ -36,3 +36,14 @@ class MrpProduction(models.Model):
              'que cubre esta orden de fabricación. Sólo se ofrecen las líneas '
              'confirmadas, no entregadas y del mismo producto que la orden.',
     )
+
+    # Sustituye a x_ped_produccion_id: admite varios pedidos por orden y
+    # guarda cuánto de la orden se destina a cada uno.
+    # copy=False a propósito: un backorder o un duplicado de la orden no debe
+    # arrastrar la cobertura, o el reparto quedaría contado dos veces.
+    x_cobertura_ids = fields.One2many(
+        comodel_name='pedido.produccion.cobertura',
+        inverse_name='production_id',
+        string='Pedidos a producción cubiertos',
+        copy=False,
+    )

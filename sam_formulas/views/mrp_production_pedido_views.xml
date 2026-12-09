@@ -14,8 +14,25 @@
                        domain="[('x_confirmada', '=', True),
                                ('x_entregado', '=', False),
                                ('x_product_id', '=', product_id)]"
-                       options="{'no_create': True, 'no_open': False}"
+                       options="{'no_create': True, 'no_open': True}"
                        readonly="not product_id or state in ['done', 'cancel']"/>
+            </xpath>
+            <!-- Pestaña con el reparto de la orden entre pedidos a producción.
+                 El domain usa parent.product_id porque estamos dentro de la
+                 subvista del one2many y product_id es del registro padre. -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Pedidos a producción" name="pedidos_produccion">
+                    <field name="x_cobertura_ids">
+                        <list editable="bottom">
+                            <field name="pedido_linea_id"
+                                   domain="[('x_confirmada', '=', True),
+                                           ('x_entregado', '=', False),
+                                           ('x_product_id', '=', parent.product_id)]"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="cantidad"/>
+                        </list>
+                    </field>
+                </page>
             </xpath>
         </field>
     </record>
