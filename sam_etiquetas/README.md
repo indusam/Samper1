@@ -14,7 +14,7 @@ a `stock.lot` mediante `binding_model_id`.
 ## Estado
 
 **Fase 1 (en paralelo con Studio).** Las etiquetas de este módulo llevan el
-sufijo ` (nueva)` en el nombre para distinguirlas de las de Studio durante la
+sufijo ` (v2.0)` en el nombre para distinguirlas de las de Studio durante la
 prueba. Las de Studio siguen visibles y sin tocar.
 
 | Familia | Etiquetas | Estado |

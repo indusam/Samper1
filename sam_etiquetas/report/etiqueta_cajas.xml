@@ -171,7 +171,7 @@
     </template>
 
     <record id="action_report_cajas_zebra" model="ir.actions.report">
-        <field name="name">Etiqueta para cajas (Zebra) (nueva)</field>
+        <field name="name">Etiqueta para cajas (Zebra) (v2.0)</field>
         <field name="model">stock.lot</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sam_etiquetas.etiqueta_cajas_zebra</field>
@@ -197,7 +197,7 @@
     </template>
 
     <record id="action_report_cajas_honest_mit" model="ir.actions.report">
-        <field name="name">Honest Mit para cajas (Zebra) (nueva)</field>
+        <field name="name">Honest Mit para cajas (Zebra) (v2.0)</field>
         <field name="model">stock.lot</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sam_etiquetas.etiqueta_cajas_honest_mit</field>
@@ -223,7 +223,7 @@
     </template>
 
     <record id="action_report_cajas_datamax" model="ir.actions.report">
-        <field name="name">Etiquetas Cajas (Datamax) (nueva)</field>
+        <field name="name">Etiquetas Cajas (Datamax) (v2.0)</field>
         <field name="model">stock.lot</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">sam_etiquetas.etiqueta_cajas_datamax</field>
