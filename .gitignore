@@ -38,3 +38,8 @@ build/
 *.swp
 *.swo
 *~
+
+# Material de referencia de etiquetas (se regenera con exporta_etiquetas.py)
+ref_etiquetas/
+nuevo_etiquetas/
+*_etiquetas.tgz

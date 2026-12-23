@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Formatos de papel propios del modulo.
+         Los valores replican exactamente los de las etiquetas de Studio
+         (ver ref_etiquetas/indice.json). Son registros propios para no
+         compartirlos con otros reportes que ya usan los existentes.
+         ================================================================ -->
+
+    <!-- Etiqueta para cajas (Zebra) -->
+    <record id="paperformat_cajas_zebra" model="report.paperformat">
+        <field name="name">SAM Etiqueta para cajas (Zebra)</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_width">102</field>
+        <field name="page_height">127</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">3</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">95</field>
+        <field name="disable_shrinking" eval="False"/>
+    </record>
+
+    <!-- Honest Mit para cajas (Zebra) -->
+    <record id="paperformat_cajas_honest_mit" model="report.paperformat">
+        <field name="name">SAM Honest Mit para cajas (Zebra)</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_width">102</field>
+        <field name="page_height">127</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">3</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">95</field>
+        <field name="disable_shrinking" eval="False"/>
+    </record>
+
+    <!-- Etiquetas Cajas (Datamax) -->
+    <record id="paperformat_cajas_datamax" model="report.paperformat">
+        <field name="name">SAM Etiquetas Cajas (Datamax)</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_width">100</field>
+        <field name="page_height">150</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+        <field name="disable_shrinking" eval="False"/>
+    </record>
+
+</odoo>
