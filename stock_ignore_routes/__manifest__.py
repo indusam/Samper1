@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Stock - Ignorar Rutas Automáticas',
-    'summary': 'Permite que ciertos tipos de operación ignoren las rutas automáticas configuradas en productos',
+    'summary': 'Permite que traslados específicos ignoren las rutas automáticas configuradas en los productos',
     'version': '18.0.1.0.0',
     'category': 'Inventory/Inventory',
     'author': 'Samper',

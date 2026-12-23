@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is an Odoo 18.0 custom modules repository for **Industrias Alimenticias SAM SA de CV (Samper)**, a food manufacturing company. The repository contains 10 custom modules that extend Odoo's manufacturing, inventory, accounting, and reporting capabilities with specialized functionality for food production, formula management, and Mexican retail integrations.
+This is an Odoo 18.0 custom modules repository for **Industrias Alimenticias SAM SA de CV (Samper)**, a food manufacturing company. The repository contains 11 custom modules that extend Odoo's manufacturing, inventory, accounting, and reporting capabilities with specialized functionality for food production, formula management, and Mexican retail integrations.
 
 ## 🎯 Odoo Version Strategy
 
@@ -151,6 +151,7 @@ module_name/
 
 **Control & Validation:**
 - **stock_no_negative** - Prevents negative stock with granular control (product/category/location levels)
+- **stock_ignore_routes** - Lets an individual transfer bypass the products' automatic routes (push/pull rules), so only the direct move is executed
 - **sam_procesos** - Purchase order validation against supplier price lists
 
 **Reporting & UI:**
@@ -294,7 +295,8 @@ class MyWizard(models.TransientModel):
 
 ### Commonly Extended Models
 
-- **stock.move** - Extended by: sam_quantity_validator, sam_inventario
+- **stock.move** - Extended by: sam_quantity_validator, sam_inventario, stock_ignore_routes
+- **stock.picking** - Extended by: stock_ignore_routes
 - **mrp.production** - Extended by: sam_quantity_validator
 - **mrp.bom / mrp.bom.line** - Extended by: sam_formulas
 - **stock.quant** - Extended by: sam_quantity_validator, sam_formulas, stock_no_negative
@@ -326,6 +328,42 @@ The threshold of **0.0001** is used consistently across `sam_quantity_validator`
 3. Location level (`stock.location.allow_negative_stock`)
 
 All three must allow negative stock for it to be permitted.
+
+### Ignoring Automatic Routes on Transfers (stock_ignore_routes)
+
+`stock_ignore_routes` adds a per-transfer escape hatch for products that carry a route
+(MTO, 2/3-step warehouses, "Manufacture", etc.) when the user only wants the single
+move captured on the transfer, with no chained pickings generated.
+
+**Scope:** the flag lives on the **individual transfer** (`stock.picking.x_ignorar_rutas`),
+not on the operation type. The view file is still named `stock_picking_type_views.xml`, a
+leftover from an earlier design - there is no `stock.picking.type` field in the module.
+
+**Field:** `x_ignorar_rutas` (Boolean, default `False`), shown on the picking form right
+after *Documento origen* (`origin`).
+
+**Both chaining directions are neutralized:**
+
+1. **Pull rules** - `stock.picking.action_confirm()` is overridden: for pickings with the flag
+   set, every `draft` move is rewritten before calling `super()`:
+   ```python
+   picking.move_ids.filtered(lambda m: m.state == 'draft').write({
+       'procure_method': 'make_to_stock',
+       'route_ids': [(5, 0, 0)],
+       'rule_id': False,
+   })
+   ```
+2. **Push rules** - `stock.move._push_apply()` is overridden to filter out moves whose
+   `picking_id.x_ignorar_rutas` is set, calling `super()` only on the remaining moves.
+
+**Caveats:**
+- Only `draft` moves are cleaned, so the flag must be set **before** confirming the transfer.
+  Toggling it on an already-confirmed picking will not undo chained moves that were created.
+- `procure_method` is forced to `make_to_stock`, so the move will pull from the source location
+  regardless of the product's MTO configuration - combine with `stock_no_negative` awareness
+  when the source location has no stock.
+- Both files live in [stock_ignore_routes/models/stock_picking.py](stock_ignore_routes/models/stock_picking.py)
+  (it defines both `StockPicking` and `StockMove`).
 
 ### Context Usage
 Use context to pass state and skip validations:
@@ -417,7 +455,7 @@ Onchange methods provide real-time UI updates.
 All custom modules are independent - they depend only on core Odoo modules, not on each other. Key dependencies:
 
 - `base` - All modules
-- `stock` - sam_quantity_validator, stock_no_negative, sam_inventario, sam_formulas
+- `stock` - sam_quantity_validator, stock_no_negative, sam_inventario, sam_formulas, stock_ignore_routes
 - `mrp` - sam_quantity_validator, sam_formulas, sam_inventario
 - `account` - sam_contabilidad, addenda modules
 - `purchase` - sam_procesos
