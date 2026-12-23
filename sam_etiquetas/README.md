@@ -95,4 +95,17 @@ seleccionados y sin páginas en blanco.
 
 `ref_etiquetas/`, en la raíz del repositorio, **fuera de git**: índice,
 plantillas de Studio ya combinadas y los PDF de cómo se imprime hoy.
-Se regenera con `exporta_etiquetas.py` desde el shell web de Odoo.sh.
+
+Se regenera con `exporta_etiquetas.py`, que sí está en el repositorio y por eso
+viaja solo a cada build de Odoo.sh: no hay que subirlo al contenedor. Desde el
+shell web del build:
+
+```
+# etiquetas actuales, las de Studio  ->  ~/ref_etiquetas.tgz
+odoo-bin shell < ~/src/user/exporta_etiquetas.py
+
+# etiquetas de este módulo           ->  ~/nuevo_etiquetas.tgz
+ETQ_MODO=nuevo odoo-bin shell < ~/src/user/exporta_etiquetas.py
+```
+
+El script sólo lee: termina con `rollback`.
